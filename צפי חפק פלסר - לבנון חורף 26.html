@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>רשימת נוכחות חפ"ק פלס"ר 646 – תעסוקה לבנון חורף 26'</title>
+<style>
+  :root{
+    --c-v:#2e7d32; --c-v-bg:#c8e6c9;
+    --c-a:#00695c; --c-a-bg:#b2dfdb;
+    --c-d:#e65100; --c-d-bg:#ffe0b2;
+    --c-h:#607d8b; --c-h-bg:#eceff1;
+    --c-g:#6a1b9a; --c-g-bg:#e1bee7;
+    --c-x:#fff; --c-x-bg:#e53935;
+    --dark:#102a43;
+  }
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:#f5f7fa;color:var(--dark)}
+  header{background:var(--dark);color:#fff;padding:14px 22px}
+  header h1{margin:0;font-size:21px}
+  header .sub{font-size:13px;opacity:.85;margin-top:4px}
+  header .copyinfo{font-size:12.5px;font-weight:600;color:#ffd54f;margin-top:6px}
+  header .copyinfo:empty{display:none}
+  .wrap{padding:14px 18px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .toolbar .lbl{font-size:13px;font-weight:600}
+  .brush{border:1px solid #b0bec5;background:#fff;border-radius:6px;padding:5px 11px;font-size:13px;cursor:pointer}
+  .brush.active{outline:2px solid var(--dark);font-weight:700}
+  .btn{border:none;border-radius:6px;padding:6px 13px;font-size:13px;cursor:pointer;background:var(--dark);color:#fff}
+  .btn.secondary{background:#90a4ae}
+  .hint{font-size:12px;color:#546e7a;margin:4px 0 10px}
+  .tablebox{overflow:auto;max-height:76vh;border:1px solid #cfd8dc;border-radius:8px;background:#fff}
+  table{border-collapse:separate;border-spacing:0;font-size:11.5px}
+  th,td{border-bottom:1px solid #e0e6ea;border-left:1px solid #eef2f4;padding:0;text-align:center;white-space:nowrap}
+  thead{position:sticky;top:0;z-index:5}
+  tfoot{position:sticky;bottom:0;z-index:5}
+  thead th{background:#fff}
+  thead tr.r-month th{background:var(--dark);color:#fff;font-size:12px;padding:3px}
+  thead tr.r-hmonth th{background:#243b53;color:#fff;font-size:11px;font-weight:600;padding:2px}
+  thead tr.r-phase th{font-size:10.5px;padding:2px}
+  thead tr.r-date th{padding:2px 0;font-size:10.5px;line-height:1.15;min-width:26px}
+  thead tr.r-date th .dw{display:block;color:#78909c;font-size:9.5px}
+  thead tr.r-date th .hd{display:block;color:#1565c0;font-size:9.5px;font-weight:600}
+  thead tr.r-event th{height:76px;vertical-align:bottom;padding:3px 0;font-size:10px;font-weight:600}
+  thead tr.r-event th .ev{writing-mode:vertical-rl;display:inline-block;white-space:nowrap;line-height:1.15}
+  thead th.holiday{background:#fff3c4;color:#8a5a00}
+  th.namecol, td.namecol{position:sticky;right:0;background:#fff;z-index:2;text-align:right;padding:3px 8px;min-width:235px;border-left:2px solid #b0bec5;font-weight:600;font-size:12.5px}
+  thead tr.r-phase th.namecol, thead tr.r-date th.namecol, thead tr.r-event th.namecol{font-size:10.5px;font-weight:500;color:#607d8b}
+  select.grp{float:left;font-family:inherit;font-size:10.5px;font-weight:600;border:1px solid #cfd8dc;border-radius:8px;padding:1px 2px;margin-right:8px;background:#f4f6f8;color:#455a64;cursor:pointer}
+  td.namecol .tag{display:inline-block;font-size:9.5px;font-weight:700;border-radius:8px;padding:1px 6px;margin-right:5px;background:#ffe9d6;color:#bf360c;vertical-align:middle}
+  tr.excluded td.namecol{color:#8d6e63}
+  td.cell{width:26px;height:24px;min-width:26px;cursor:pointer;font-weight:700;font-size:11px;user-select:none}
+  td.cell:hover{outline:2px solid #455a64;outline-offset:-2px}
+  .st-V{background:var(--c-v-bg);color:var(--c-v)}
+  .st-A{background:var(--c-a-bg);color:var(--c-a)}
+  .st-D{background:var(--c-d-bg);color:var(--c-d)}
+  .st-H{background:var(--c-h-bg);color:var(--c-h)}
+  .st-G{background:var(--c-g-bg);color:var(--c-g)}
+  .st-X{background:var(--c-x-bg);color:var(--c-x)}
+  .st-{background:#fff}
+  td.cell.shabbat.st-{background:#f1f5f8}
+  th.shabbat{background:#eef3f7}
+  .ph-alt{background:#fff8e1}.ph-line{background:#e8f5e9}.ph-down{background:#fce4ec}.ph-proc{background:#ede7f6}
+  tfoot td{background:#fff;font-weight:700}
+  tfoot td.namecol{font-size:12px}
+  tfoot tr.cnt-main td{border-top:2px solid var(--dark);height:22px}
+  tfoot tr.cnt-all td{height:20px;font-weight:500;color:#607d8b;font-size:10.5px}
+  td.ok{background:#c8e6c9;color:#1b5e20}
+  td.warn{background:#ffe082;color:#795548}
+  td.bad{background:#ef9a9a;color:#b71c1c}
+  td.na{background:#f5f5f5;color:#9e9e9e}
+  td.sumcol{padding:2px 7px;font-size:11.5px;font-weight:700;background:#fafafa;border-right:2px solid #b0bec5}
+  td.sumcol.pass{color:#1b5e20}
+  td.sumcol.fail{color:#b71c1c}
+  th.sumcol{min-width:70px;background:#eceff1 !important;color:var(--dark) !important}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;font-size:12px;align-items:center}
+  .legend .sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:middle;margin-left:4px;border:1px solid #cfd8dc}
+  .rules{background:#fff;border:1px solid #cfd8dc;border-radius:8px;padding:10px 16px;font-size:12.5px;margin-top:12px;line-height:1.7}
+  .rules b{color:var(--dark)}
+  @media print{.toolbar,.hint{display:none}.tablebox{max-height:none;overflow:visible}body{background:#fff}select.grp{border:none;background:none;appearance:none;-webkit-appearance:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>רשימת נוכחות חפ"ק פלס"ר 646 – תעסוקה מבצעית לבנון חורף 26'</h1>
+  <div class="sub">גיוס 20/12/2026 · עלייה לקו 24/12 · ירידה 4/2/2027 · זיכויים ועיבוד 7–8/2 · ריענון 9–16/2 · דרישה: 24 ימי צבא מתוך 42 (24/12–3/2) · יציאות פלס"ר: רביעי 12:00 · חזרות: שלישי 14:00</div>
+    <div class="copyinfo" id="copyInfo">עותק להפצה · נשמר ב־04/12/2026 00:53</div>
+</header>
+<div class="wrap">
+  <div class="toolbar">
+    <span class="lbl">מצב עריכה:</span>
+    <button class="brush active" data-brush="cycle">🔄 מחזורי (לחיצה מחליפה סטטוס)</button>
+    <button class="brush" data-brush="V">בקו</button>
+    <button class="brush" data-brush="A">↩ מגיע</button>
+    <button class="brush" data-brush="D">↪ יוצא</button>
+    <button class="brush" data-brush="H">בית H</button>
+    <button class="brush" data-brush="G">גימלים</button>
+    <button class="brush" data-brush="X">X</button>
+    <button class="brush" data-brush="">ריק</button>
+    <span style="flex:1"></span>
+    <button class="btn secondary" id="btnReset">↺ איפוס לגרסה שבקובץ</button>
+    <button class="btn" id="btnSaveCopy" title="מוריד קובץ שהמצב הנוכחי של הלוח שמור בתוכו – לשליחה לאחרים">💾 שמור עותק להפצה</button>
+    <button class="btn" id="btnCsv">⬇ ייצוא CSV</button>
+    <button class="btn" id="btnPrint">🖨 הדפסה</button>
+  </div>
+  <div class="hint">
+    לחיצה על תא מחליפה סטטוס (לחיצה ימנית – אחורה). בחירת סטטוס בסרגל מאפשרת <b>צביעה בגרירה</b> על טווח תאים. שינוי <b>המסגרת</b> ליד שם החייל מחיל עליו את לוח היציאות של אותה מסגרת. כל שינוי נשמר אוטומטית בדפדפן הזה בלבד. כדי לשלוח לאחרים את הלוח עם השינויים: <b>שמור עותק להפצה</b>.
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--c-v-bg)"></span> בקו (יום מלא)</span>
+    <span><span class="sw" style="background:var(--c-a-bg)"></span> ↩ מגיע (חזרה 14:00 – נספר יום צבא)</span>
+    <span><span class="sw" style="background:var(--c-d-bg)"></span> ↪ יוצא (יציאה 12:00 – נספר יום בית)</span>
+    <span><span class="sw" style="background:var(--c-h-bg)"></span> H בית</span>
+    <span><span class="sw" style="background:var(--c-g-bg)"></span> גימלים</span>
+    <span><span class="sw" style="background:var(--c-x-bg)"></span> X (לא נספר)</span>
+    <span><span class="sw" style="background:#fff3c4"></span> מועד</span>
+    <span>| סה"כ יומי (ללא ישי/נבו): <b style="color:#1b5e20">ירוק ≥ 3</b> · <b style="color:#795548">צהוב = 2 (שעת דחק)</b> · <b style="color:#b71c1c">אדום &lt; 2</b></span>
+  </div>
+  <div class="tablebox" id="tablebox"><table id="tbl"><thead><tr class="r-month"><th class="namecol">חייל</th><th colspan="12">דצמ׳ 26</th><th colspan="31">ינו׳ 27</th><th colspan="8">פבר׳ 27</th><th class="sumcol" rowspan="5">ימי צבא<br>מתוך 42</th><th class="sumcol" rowspan="5">דרישה<br>≥24</th></tr><tr class="r-hmonth"><th class="namecol">חודש עברי</th><th colspan="20" title="טבת תשפ״ז">טבת תשפ״ז</th><th colspan="30" title="שבט תשפ״ז">שבט תשפ״ז</th><th colspan="1" title="אדר א׳ תשפ״ז"></th></tr><tr class="r-phase"><th class="namecol">שלב</th><th colspan="4" class="ph-alt">אל"ת</th><th colspan="42" class="ph-line">תעסוקה בקו (42)</th><th colspan="3" class="ph-down">ירידה וסופ"ש</th><th colspan="2" class="ph-proc">זיכויים ועיבוד</th></tr><tr class="r-date"><th class="namecol">תאריך · יום · עברי</th><th class=" holiday" title="20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת">20<span class="dw">א׳</span><span class="hd">י׳</span></th><th class="" title="21/12 · י״א בטבת תשפ״ז">21<span class="dw">ב׳</span><span class="hd">י״א</span></th><th class="" title="22/12 · י״ב בטבת תשפ״ז">22<span class="dw">ג׳</span><span class="hd">י״ב</span></th><th class="" title="23/12 · י״ג בטבת תשפ״ז">23<span class="dw">ד׳</span><span class="hd">י״ג</span></th><th class="" title="24/12 · י״ד בטבת תשפ״ז">24<span class="dw">ה׳</span><span class="hd">י״ד</span></th><th class="shabbat" title="25/12 · ט״ו בטבת תשפ״ז">25<span class="dw">ו׳</span><span class="hd">ט״ו</span></th><th class="shabbat" title="26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי">26<span class="dw">ש׳</span><span class="hd">ט״ז</span></th><th class="" title="27/12 · י״ז בטבת תשפ״ז">27<span class="dw">א׳</span><span class="hd">י״ז</span></th><th class="" title="28/12 · י״ח בטבת תשפ״ז">28<span class="dw">ב׳</span><span class="hd">י״ח</span></th><th class="" title="29/12 · י״ט בטבת תשפ״ז">29<span class="dw">ג׳</span><span class="hd">י״ט</span></th><th class="" title="30/12 · כ׳ בטבת תשפ״ז">30<span class="dw">ד׳</span><span class="hd">כ׳</span></th><th class="" title="31/12 · כ״א בטבת תשפ״ז">31<span class="dw">ה׳</span><span class="hd">כ״א</span></th><th class="shabbat" title="1/1 · כ״ב בטבת תשפ״ז">1<span class="dw">ו׳</span><span class="hd">כ״ב</span></th><th class="shabbat" title="2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות">2<span class="dw">ש׳</span><span class="hd">כ״ג</span></th><th class="" title="3/1 · כ״ד בטבת תשפ״ז">3<span class="dw">א׳</span><span class="hd">כ״ד</span></th><th class="" title="4/1 · כ״ה בטבת תשפ״ז">4<span class="dw">ב׳</span><span class="hd">כ״ה</span></th><th class="" title="5/1 · כ״ו בטבת תשפ״ז">5<span class="dw">ג׳</span><span class="hd">כ״ו</span></th><th class="" title="6/1 · כ״ז בטבת תשפ״ז">6<span class="dw">ד׳</span><span class="hd">כ״ז</span></th><th class="" title="7/1 · כ״ח בטבת תשפ״ז">7<span class="dw">ה׳</span><span class="hd">כ״ח</span></th><th class="shabbat" title="8/1 · כ״ט בטבת תשפ״ז">8<span class="dw">ו׳</span><span class="hd">כ״ט</span></th><th class="shabbat holiday" title="9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא">9<span class="dw">ש׳</span><span class="hd">א׳</span></th><th class="" title="10/1 · ב׳ בשבט תשפ״ז">10<span class="dw">א׳</span><span class="hd">ב׳</span></th><th class="" title="11/1 · ג׳ בשבט תשפ״ז">11<span class="dw">ב׳</span><span class="hd">ג׳</span></th><th class="" title="12/1 · ד׳ בשבט תשפ״ז">12<span class="dw">ג׳</span><span class="hd">ד׳</span></th><th class="" title="13/1 · ה׳ בשבט תשפ״ז">13<span class="dw">ד׳</span><span class="hd">ה׳</span></th><th class="" title="14/1 · ו׳ בשבט תשפ״ז">14<span class="dw">ה׳</span><span class="hd">ו׳</span></th><th class="shabbat" title="15/1 · ז׳ בשבט תשפ״ז">15<span class="dw">ו׳</span><span class="hd">ז׳</span></th><th class="shabbat" title="16/1 · ח׳ בשבט תשפ״ז · פ׳ בא">16<span class="dw">ש׳</span><span class="hd">ח׳</span></th><th class="" title="17/1 · ט׳ בשבט תשפ״ז">17<span class="dw">א׳</span><span class="hd">ט׳</span></th><th class="" title="18/1 · י׳ בשבט תשפ״ז">18<span class="dw">ב׳</span><span class="hd">י׳</span></th><th class="" title="19/1 · י״א בשבט תשפ״ז">19<span class="dw">ג׳</span><span class="hd">י״א</span></th><th class="" title="20/1 · י״ב בשבט תשפ״ז">20<span class="dw">ד׳</span><span class="hd">י״ב</span></th><th class="" title="21/1 · י״ג בשבט תשפ״ז">21<span class="dw">ה׳</span><span class="hd">י״ג</span></th><th class="shabbat" title="22/1 · י״ד בשבט תשפ״ז">22<span class="dw">ו׳</span><span class="hd">י״ד</span></th><th class="shabbat holiday" title="23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח">23<span class="dw">ש׳</span><span class="hd">ט״ו</span></th><th class="" title="24/1 · ט״ז בשבט תשפ״ז">24<span class="dw">א׳</span><span class="hd">ט״ז</span></th><th class="" title="25/1 · י״ז בשבט תשפ״ז">25<span class="dw">ב׳</span><span class="hd">י״ז</span></th><th class="" title="26/1 · י״ח בשבט תשפ״ז">26<span class="dw">ג׳</span><span class="hd">י״ח</span></th><th class="" title="27/1 · י״ט בשבט תשפ״ז">27<span class="dw">ד׳</span><span class="hd">י״ט</span></th><th class="" title="28/1 · כ׳ בשבט תשפ״ז">28<span class="dw">ה׳</span><span class="hd">כ׳</span></th><th class="shabbat" title="29/1 · כ״א בשבט תשפ״ז">29<span class="dw">ו׳</span><span class="hd">כ״א</span></th><th class="shabbat" title="30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו">30<span class="dw">ש׳</span><span class="hd">כ״ב</span></th><th class="" title="31/1 · כ״ג בשבט תשפ״ז">31<span class="dw">א׳</span><span class="hd">כ״ג</span></th><th class="" title="1/2 · כ״ד בשבט תשפ״ז">1<span class="dw">ב׳</span><span class="hd">כ״ד</span></th><th class="" title="2/2 · כ״ה בשבט תשפ״ז">2<span class="dw">ג׳</span><span class="hd">כ״ה</span></th><th class="" title="3/2 · כ״ו בשבט תשפ״ז">3<span class="dw">ד׳</span><span class="hd">כ״ו</span></th><th class="" title="4/2 · כ״ז בשבט תשפ״ז">4<span class="dw">ה׳</span><span class="hd">כ״ז</span></th><th class="shabbat" title="5/2 · כ״ח בשבט תשפ״ז">5<span class="dw">ו׳</span><span class="hd">כ״ח</span></th><th class="shabbat" title="6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים">6<span class="dw">ש׳</span><span class="hd">כ״ט</span></th><th class=" holiday" title="7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳">7<span class="dw">א׳</span><span class="hd">ל׳</span></th><th class=" holiday" title="8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳">8<span class="dw">ב׳</span><span class="hd">א׳</span></th></tr><tr class="r-event"><th class="namecol">מועדים ופרשת השבוע</th><th class=" holiday" title="20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת"><span class="ev">צום עשרה בטבת</span></th><th class="" title="21/12 · י״א בטבת תשפ״ז"></th><th class="" title="22/12 · י״ב בטבת תשפ״ז"></th><th class="" title="23/12 · י״ג בטבת תשפ״ז"></th><th class="" title="24/12 · י״ד בטבת תשפ״ז"></th><th class="shabbat" title="25/12 · ט״ו בטבת תשפ״ז"></th><th class="shabbat" title="26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי"><span class="ev">פ׳ ויחי</span></th><th class="" title="27/12 · י״ז בטבת תשפ״ז"></th><th class="" title="28/12 · י״ח בטבת תשפ״ז"></th><th class="" title="29/12 · י״ט בטבת תשפ״ז"></th><th class="" title="30/12 · כ׳ בטבת תשפ״ז"></th><th class="" title="31/12 · כ״א בטבת תשפ״ז"></th><th class="shabbat" title="1/1 · כ״ב בטבת תשפ״ז"></th><th class="shabbat" title="2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות"><span class="ev">פ׳ שמות</span></th><th class="" title="3/1 · כ״ד בטבת תשפ״ז"></th><th class="" title="4/1 · כ״ה בטבת תשפ״ז"></th><th class="" title="5/1 · כ״ו בטבת תשפ״ז"></th><th class="" title="6/1 · כ״ז בטבת תשפ״ז"></th><th class="" title="7/1 · כ״ח בטבת תשפ״ז"></th><th class="shabbat" title="8/1 · כ״ט בטבת תשפ״ז"></th><th class="shabbat holiday" title="9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא"><span class="ev">ר״ח שבט<br>פ׳ וארא</span></th><th class="" title="10/1 · ב׳ בשבט תשפ״ז"></th><th class="" title="11/1 · ג׳ בשבט תשפ״ז"></th><th class="" title="12/1 · ד׳ בשבט תשפ״ז"></th><th class="" title="13/1 · ה׳ בשבט תשפ״ז"></th><th class="" title="14/1 · ו׳ בשבט תשפ״ז"></th><th class="shabbat" title="15/1 · ז׳ בשבט תשפ״ז"></th><th class="shabbat" title="16/1 · ח׳ בשבט תשפ״ז · פ׳ בא"><span class="ev">פ׳ בא</span></th><th class="" title="17/1 · ט׳ בשבט תשפ״ז"></th><th class="" title="18/1 · י׳ בשבט תשפ״ז"></th><th class="" title="19/1 · י״א בשבט תשפ״ז"></th><th class="" title="20/1 · י״ב בשבט תשפ״ז"></th><th class="" title="21/1 · י״ג בשבט תשפ״ז"></th><th class="shabbat" title="22/1 · י״ד בשבט תשפ״ז"></th><th class="shabbat holiday" title="23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח"><span class="ev">ט״ו בשבט<br>פ׳ בשלח</span></th><th class="" title="24/1 · ט״ז בשבט תשפ״ז"></th><th class="" title="25/1 · י״ז בשבט תשפ״ז"></th><th class="" title="26/1 · י״ח בשבט תשפ״ז"></th><th class="" title="27/1 · י״ט בשבט תשפ״ז"></th><th class="" title="28/1 · כ׳ בשבט תשפ״ז"></th><th class="shabbat" title="29/1 · כ״א בשבט תשפ״ז"></th><th class="shabbat" title="30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו"><span class="ev">פ׳ יתרו</span></th><th class="" title="31/1 · כ״ג בשבט תשפ״ז"></th><th class="" title="1/2 · כ״ד בשבט תשפ״ז"></th><th class="" title="2/2 · כ״ה בשבט תשפ״ז"></th><th class="" title="3/2 · כ״ו בשבט תשפ״ז"></th><th class="" title="4/2 · כ״ז בשבט תשפ״ז"></th><th class="shabbat" title="5/2 · כ״ח בשבט תשפ״ז"></th><th class="shabbat" title="6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים"><span class="ev">פ׳ משפטים</span></th><th class=" holiday" title="7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳"><span class="ev">ר״ח אדר א׳</span></th><th class=" holiday" title="8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳"><span class="ev">ר״ח אדר א׳</span></th></tr></thead><tbody><tr data-s="0" class="excluded"><td class="namecol"><select class="grp" data-s="0" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A" selected="">מסגרת א</option><option value="B">מסגרת ב</option><option value="M">ידני</option></select>ישי רז <span class="tag">מ"פ</span></td><td class="cell holiday st-A" data-s="0" data-d="0" title="ישי רז · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="0" data-d="1" title="ישי רז · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="2" title="ישי רז · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="3" title="ישי רז · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="4" title="ישי רז · 24/12 · י״ד בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="0" data-d="5" title="ישי רז · 25/12 · ט״ו בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="0" data-d="6" title="ישי רז · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בקו">✔</td><td class="cell st-V" data-s="0" data-d="7" title="ישי רז · 27/12 · י״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="8" title="ישי רז · 28/12 · י״ח בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="9" title="ישי רז · 29/12 · י״ט בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="10" title="ישי רז · 30/12 · כ׳ בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="0" data-d="11" title="ישי רז · 31/12 · כ״א בטבת תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="0" data-d="12" title="ישי רז · 1/1 · כ״ב בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="0" data-d="13" title="ישי רז · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בית">H</td><td class="cell st-H" data-s="0" data-d="14" title="ישי רז · 3/1 · כ״ד בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="0" data-d="15" title="ישי רז · 4/1 · כ״ה בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="0" data-d="16" title="ישי רז · 5/1 · כ״ו בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="17" title="ישי רז · 6/1 · כ״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="18" title="ישי רז · 7/1 · כ״ח בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="0" data-d="19" title="ישי רז · 8/1 · כ״ט בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat holiday st-V" data-s="0" data-d="20" title="ישי רז · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בקו">✔</td><td class="cell st-V" data-s="0" data-d="21" title="ישי רז · 10/1 · ב׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="22" title="ישי רז · 11/1 · ג׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="23" title="ישי רז · 12/1 · ד׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="24" title="ישי רז · 13/1 · ה׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="0" data-d="25" title="ישי רז · 14/1 · ו׳ בשבט תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="0" data-d="26" title="ישי רז · 15/1 · ז׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="0" data-d="27" title="ישי רז · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בית">H</td><td class="cell st-H" data-s="0" data-d="28" title="ישי רז · 17/1 · ט׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="0" data-d="29" title="ישי רז · 18/1 · י׳ בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="0" data-d="30" title="ישי רז · 19/1 · י״א בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="31" title="ישי רז · 20/1 · י״ב בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="32" title="ישי רז · 21/1 · י״ג בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="0" data-d="33" title="ישי רז · 22/1 · י״ד בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat holiday st-V" data-s="0" data-d="34" title="ישי רז · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בקו">✔</td><td class="cell st-V" data-s="0" data-d="35" title="ישי רז · 24/1 · ט״ז בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="36" title="ישי רז · 25/1 · י״ז בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="37" title="ישי רז · 26/1 · י״ח בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="38" title="ישי רז · 27/1 · י״ט בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="0" data-d="39" title="ישי רז · 28/1 · כ׳ בשבט תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="0" data-d="40" title="ישי רז · 29/1 · כ״א בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="0" data-d="41" title="ישי רז · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בית">H</td><td class="cell st-H" data-s="0" data-d="42" title="ישי רז · 31/1 · כ״ג בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="0" data-d="43" title="ישי רז · 1/2 · כ״ד בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="0" data-d="44" title="ישי רז · 2/2 · כ״ה בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="0" data-d="45" title="ישי רז · 3/2 · כ״ו בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="0" data-d="46" title="ישי רז · 4/2 · כ״ז בשבט תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="0" data-d="47" title="ישי רז · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="0" data-d="48" title="ישי רז · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="0" data-d="49" title="ישי רז · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="0" data-d="50" title="ישי רז · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-0">30</td><td class="sumcol pass" id="req-0">✓</td></tr><tr data-s="1"><td class="namecol"><select class="grp" data-s="1" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A" selected="">מסגרת א</option><option value="B">מסגרת ב</option><option value="M">ידני</option></select>אבשלום שפר</td><td class="cell holiday st-A" data-s="1" data-d="0" title="אבשלום שפר · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="1" data-d="1" title="אבשלום שפר · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="2" title="אבשלום שפר · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="3" title="אבשלום שפר · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="4" title="אבשלום שפר · 24/12 · י״ד בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="1" data-d="5" title="אבשלום שפר · 25/12 · ט״ו בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="1" data-d="6" title="אבשלום שפר · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בקו">✔</td><td class="cell st-V" data-s="1" data-d="7" title="אבשלום שפר · 27/12 · י״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="8" title="אבשלום שפר · 28/12 · י״ח בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="9" title="אבשלום שפר · 29/12 · י״ט בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="1" data-d="10" title="אבשלום שפר · 30/12 · כ׳ בטבת תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="1" data-d="11" title="אבשלום שפר · 31/12 · כ״א בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="1" data-d="12" title="אבשלום שפר · 1/1 · כ״ב בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="1" data-d="13" title="אבשלום שפר · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בית">H</td><td class="cell st-H" data-s="1" data-d="14" title="אבשלום שפר · 3/1 · כ״ד בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="1" data-d="15" title="אבשלום שפר · 4/1 · כ״ה בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="1" data-d="16" title="אבשלום שפר · 5/1 · כ״ו בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="1" data-d="17" title="אבשלום שפר · 6/1 · כ״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="18" title="אבשלום שפר · 7/1 · כ״ח בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="1" data-d="19" title="אבשלום שפר · 8/1 · כ״ט בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat holiday st-V" data-s="1" data-d="20" title="אבשלום שפר · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בקו">✔</td><td class="cell st-V" data-s="1" data-d="21" title="אבשלום שפר · 10/1 · ב׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="22" title="אבשלום שפר · 11/1 · ג׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="23" title="אבשלום שפר · 12/1 · ד׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="1" data-d="24" title="אבשלום שפר · 13/1 · ה׳ בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="1" data-d="25" title="אבשלום שפר · 14/1 · ו׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="1" data-d="26" title="אבשלום שפר · 15/1 · ז׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="1" data-d="27" title="אבשלום שפר · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בית">H</td><td class="cell st-H" data-s="1" data-d="28" title="אבשלום שפר · 17/1 · ט׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="1" data-d="29" title="אבשלום שפר · 18/1 · י׳ בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="1" data-d="30" title="אבשלום שפר · 19/1 · י״א בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="31" title="אבשלום שפר · 20/1 · י״ב בשבט תשפ״ז · בקו">✔</td><td class="cell st-A" data-s="1" data-d="32" title="אבשלום שפר · 21/1 · י״ג בשבט תשפ״ז · מגיע">↩</td><td class="cell shabbat st-H" data-s="1" data-d="33" title="אבשלום שפר · 22/1 · י״ד בשבט תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="1" data-d="34" title="אבשלום שפר · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בית">H</td><td class="cell st-A" data-s="1" data-d="35" title="אבשלום שפר · 24/1 · ט״ז בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="1" data-d="36" title="אבשלום שפר · 25/1 · י״ז בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="37" title="אבשלום שפר · 26/1 · י״ח בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="1" data-d="38" title="אבשלום שפר · 27/1 · י״ט בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="1" data-d="39" title="אבשלום שפר · 28/1 · כ׳ בשבט תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="1" data-d="40" title="אבשלום שפר · 29/1 · כ״א בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="1" data-d="41" title="אבשלום שפר · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בית">H</td><td class="cell st-H" data-s="1" data-d="42" title="אבשלום שפר · 31/1 · כ״ג בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="1" data-d="43" title="אבשלום שפר · 1/2 · כ״ד בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="1" data-d="44" title="אבשלום שפר · 2/2 · כ״ה בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="1" data-d="45" title="אבשלום שפר · 3/2 · כ״ו בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="1" data-d="46" title="אבשלום שפר · 4/2 · כ״ז בשבט תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="1" data-d="47" title="אבשלום שפר · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="1" data-d="48" title="אבשלום שפר · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="1" data-d="49" title="אבשלום שפר · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="1" data-d="50" title="אבשלום שפר · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-1">24</td><td class="sumcol pass" id="req-1">✓</td></tr><tr data-s="2"><td class="namecol"><select class="grp" data-s="2" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A" selected="">מסגרת א</option><option value="B">מסגרת ב</option><option value="M">ידני</option></select>אריאל מור יוסף</td><td class="cell holiday st-A" data-s="2" data-d="0" title="אריאל מור יוסף · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="2" data-d="1" title="אריאל מור יוסף · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="2" title="אריאל מור יוסף · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="3" title="אריאל מור יוסף · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="4" title="אריאל מור יוסף · 24/12 · י״ד בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="2" data-d="5" title="אריאל מור יוסף · 25/12 · ט״ו בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="2" data-d="6" title="אריאל מור יוסף · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בקו">✔</td><td class="cell st-V" data-s="2" data-d="7" title="אריאל מור יוסף · 27/12 · י״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="8" title="אריאל מור יוסף · 28/12 · י״ח בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="9" title="אריאל מור יוסף · 29/12 · י״ט בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="2" data-d="10" title="אריאל מור יוסף · 30/12 · כ׳ בטבת תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="2" data-d="11" title="אריאל מור יוסף · 31/12 · כ״א בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="2" data-d="12" title="אריאל מור יוסף · 1/1 · כ״ב בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="2" data-d="13" title="אריאל מור יוסף · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בית">H</td><td class="cell st-H" data-s="2" data-d="14" title="אריאל מור יוסף · 3/1 · כ״ד בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="2" data-d="15" title="אריאל מור יוסף · 4/1 · כ״ה בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="2" data-d="16" title="אריאל מור יוסף · 5/1 · כ״ו בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="2" data-d="17" title="אריאל מור יוסף · 6/1 · כ״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="18" title="אריאל מור יוסף · 7/1 · כ״ח בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="2" data-d="19" title="אריאל מור יוסף · 8/1 · כ״ט בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat holiday st-V" data-s="2" data-d="20" title="אריאל מור יוסף · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בקו">✔</td><td class="cell st-V" data-s="2" data-d="21" title="אריאל מור יוסף · 10/1 · ב׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="22" title="אריאל מור יוסף · 11/1 · ג׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="23" title="אריאל מור יוסף · 12/1 · ד׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="2" data-d="24" title="אריאל מור יוסף · 13/1 · ה׳ בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="2" data-d="25" title="אריאל מור יוסף · 14/1 · ו׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="2" data-d="26" title="אריאל מור יוסף · 15/1 · ז׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="2" data-d="27" title="אריאל מור יוסף · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בית">H</td><td class="cell st-H" data-s="2" data-d="28" title="אריאל מור יוסף · 17/1 · ט׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="2" data-d="29" title="אריאל מור יוסף · 18/1 · י׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="2" data-d="30" title="אריאל מור יוסף · 19/1 · י״א בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="2" data-d="31" title="אריאל מור יוסף · 20/1 · י״ב בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="32" title="אריאל מור יוסף · 21/1 · י״ג בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="2" data-d="33" title="אריאל מור יוסף · 22/1 · י״ד בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat holiday st-V" data-s="2" data-d="34" title="אריאל מור יוסף · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בקו">✔</td><td class="cell st-V" data-s="2" data-d="35" title="אריאל מור יוסף · 24/1 · ט״ז בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="36" title="אריאל מור יוסף · 25/1 · י״ז בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="2" data-d="37" title="אריאל מור יוסף · 26/1 · י״ח בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="2" data-d="38" title="אריאל מור יוסף · 27/1 · י״ט בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="2" data-d="39" title="אריאל מור יוסף · 28/1 · כ׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="2" data-d="40" title="אריאל מור יוסף · 29/1 · כ״א בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="2" data-d="41" title="אריאל מור יוסף · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בית">H</td><td class="cell st-H" data-s="2" data-d="42" title="אריאל מור יוסף · 31/1 · כ״ג בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="2" data-d="43" title="אריאל מור יוסף · 1/2 · כ״ד בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="2" data-d="44" title="אריאל מור יוסף · 2/2 · כ״ה בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="2" data-d="45" title="אריאל מור יוסף · 3/2 · כ״ו בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="2" data-d="46" title="אריאל מור יוסף · 4/2 · כ״ז בשבט תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="2" data-d="47" title="אריאל מור יוסף · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="2" data-d="48" title="אריאל מור יוסף · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="2" data-d="49" title="אריאל מור יוסף · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="2" data-d="50" title="אריאל מור יוסף · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-2">24</td><td class="sumcol pass" id="req-2">✓</td></tr><tr data-s="3"><td class="namecol"><select class="grp" data-s="3" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A" selected="">מסגרת א</option><option value="B">מסגרת ב</option><option value="M">ידני</option></select>אברהם צבי איזנר</td><td class="cell holiday st-A" data-s="3" data-d="0" title="אברהם צבי איזנר · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="3" data-d="1" title="אברהם צבי איזנר · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="2" title="אברהם צבי איזנר · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="3" title="אברהם צבי איזנר · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="4" title="אברהם צבי איזנר · 24/12 · י״ד בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="3" data-d="5" title="אברהם צבי איזנר · 25/12 · ט״ו בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="3" data-d="6" title="אברהם צבי איזנר · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בקו">✔</td><td class="cell st-V" data-s="3" data-d="7" title="אברהם צבי איזנר · 27/12 · י״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="8" title="אברהם צבי איזנר · 28/12 · י״ח בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="9" title="אברהם צבי איזנר · 29/12 · י״ט בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="3" data-d="10" title="אברהם צבי איזנר · 30/12 · כ׳ בטבת תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="3" data-d="11" title="אברהם צבי איזנר · 31/12 · כ״א בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="3" data-d="12" title="אברהם צבי איזנר · 1/1 · כ״ב בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="3" data-d="13" title="אברהם צבי איזנר · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בית">H</td><td class="cell st-H" data-s="3" data-d="14" title="אברהם צבי איזנר · 3/1 · כ״ד בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="3" data-d="15" title="אברהם צבי איזנר · 4/1 · כ״ה בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="3" data-d="16" title="אברהם צבי איזנר · 5/1 · כ״ו בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="3" data-d="17" title="אברהם צבי איזנר · 6/1 · כ״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="18" title="אברהם צבי איזנר · 7/1 · כ״ח בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="3" data-d="19" title="אברהם צבי איזנר · 8/1 · כ״ט בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat holiday st-V" data-s="3" data-d="20" title="אברהם צבי איזנר · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בקו">✔</td><td class="cell st-V" data-s="3" data-d="21" title="אברהם צבי איזנר · 10/1 · ב׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="22" title="אברהם צבי איזנר · 11/1 · ג׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="23" title="אברהם צבי איזנר · 12/1 · ד׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="3" data-d="24" title="אברהם צבי איזנר · 13/1 · ה׳ בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="3" data-d="25" title="אברהם צבי איזנר · 14/1 · ו׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="3" data-d="26" title="אברהם צבי איזנר · 15/1 · ז׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="3" data-d="27" title="אברהם צבי איזנר · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בית">H</td><td class="cell st-H" data-s="3" data-d="28" title="אברהם צבי איזנר · 17/1 · ט׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="3" data-d="29" title="אברהם צבי איזנר · 18/1 · י׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="3" data-d="30" title="אברהם צבי איזנר · 19/1 · י״א בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="3" data-d="31" title="אברהם צבי איזנר · 20/1 · י״ב בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="32" title="אברהם צבי איזנר · 21/1 · י״ג בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="3" data-d="33" title="אברהם צבי איזנר · 22/1 · י״ד בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat holiday st-V" data-s="3" data-d="34" title="אברהם צבי איזנר · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בקו">✔</td><td class="cell st-V" data-s="3" data-d="35" title="אברהם צבי איזנר · 24/1 · ט״ז בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="36" title="אברהם צבי איזנר · 25/1 · י״ז בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="3" data-d="37" title="אברהם צבי איזנר · 26/1 · י״ח בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="3" data-d="38" title="אברהם צבי איזנר · 27/1 · י״ט בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="3" data-d="39" title="אברהם צבי איזנר · 28/1 · כ׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="3" data-d="40" title="אברהם צבי איזנר · 29/1 · כ״א בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="3" data-d="41" title="אברהם צבי איזנר · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בית">H</td><td class="cell st-H" data-s="3" data-d="42" title="אברהם צבי איזנר · 31/1 · כ״ג בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="3" data-d="43" title="אברהם צבי איזנר · 1/2 · כ״ד בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="3" data-d="44" title="אברהם צבי איזנר · 2/2 · כ״ה בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="3" data-d="45" title="אברהם צבי איזנר · 3/2 · כ״ו בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="3" data-d="46" title="אברהם צבי איזנר · 4/2 · כ״ז בשבט תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="3" data-d="47" title="אברהם צבי איזנר · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="3" data-d="48" title="אברהם צבי איזנר · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="3" data-d="49" title="אברהם צבי איזנר · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="3" data-d="50" title="אברהם צבי איזנר · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-6">24</td><td class="sumcol pass" id="req-6">✓</td></tr><tr data-s="4" class="excluded"><td class="namecol"><select class="grp" data-s="4" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A">מסגרת א</option><option value="B" selected="">מסגרת ב</option><option value="M">ידני</option></select>נבו פלוס <span class="tag">סמ"פ</span></td><td class="cell holiday st-A" data-s="4" data-d="0" title="נבו פלוס · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="4" data-d="1" title="נבו פלוס · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="2" title="נבו פלוס · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="3" title="נבו פלוס · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="4" data-d="4" title="נבו פלוס · 24/12 · י״ד בטבת תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="4" data-d="5" title="נבו פלוס · 25/12 · ט״ו בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="4" data-d="6" title="נבו פלוס · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בית">H</td><td class="cell st-H" data-s="4" data-d="7" title="נבו פלוס · 27/12 · י״ז בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="4" data-d="8" title="נבו פלוס · 28/12 · י״ח בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="4" data-d="9" title="נבו פלוס · 29/12 · י״ט בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="4" data-d="10" title="נבו פלוס · 30/12 · כ׳ בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="11" title="נבו פלוס · 31/12 · כ״א בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="4" data-d="12" title="נבו פלוס · 1/1 · כ״ב בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="4" data-d="13" title="נבו פלוס · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בקו">✔</td><td class="cell st-V" data-s="4" data-d="14" title="נבו פלוס · 3/1 · כ״ד בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="15" title="נבו פלוס · 4/1 · כ״ה בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="16" title="נבו פלוס · 5/1 · כ״ו בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="4" data-d="17" title="נבו פלוס · 6/1 · כ״ז בטבת תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="4" data-d="18" title="נבו פלוס · 7/1 · כ״ח בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="4" data-d="19" title="נבו פלוס · 8/1 · כ״ט בטבת תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="4" data-d="20" title="נבו פלוס · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בית">H</td><td class="cell st-H" data-s="4" data-d="21" title="נבו פלוס · 10/1 · ב׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="4" data-d="22" title="נבו פלוס · 11/1 · ג׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="4" data-d="23" title="נבו פלוס · 12/1 · ד׳ בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="4" data-d="24" title="נבו פלוס · 13/1 · ה׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="25" title="נבו פלוס · 14/1 · ו׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="4" data-d="26" title="נבו פלוס · 15/1 · ז׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="4" data-d="27" title="נבו פלוס · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בקו">✔</td><td class="cell st-V" data-s="4" data-d="28" title="נבו פלוס · 17/1 · ט׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="29" title="נבו פלוס · 18/1 · י׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="30" title="נבו פלוס · 19/1 · י״א בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="4" data-d="31" title="נבו פלוס · 20/1 · י״ב בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="4" data-d="32" title="נבו פלוס · 21/1 · י״ג בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="4" data-d="33" title="נבו פלוס · 22/1 · י״ד בשבט תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="4" data-d="34" title="נבו פלוס · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בית">H</td><td class="cell st-H" data-s="4" data-d="35" title="נבו פלוס · 24/1 · ט״ז בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="4" data-d="36" title="נבו פלוס · 25/1 · י״ז בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="4" data-d="37" title="נבו פלוס · 26/1 · י״ח בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="4" data-d="38" title="נבו פלוס · 27/1 · י״ט בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="39" title="נבו פלוס · 28/1 · כ׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="4" data-d="40" title="נבו פלוס · 29/1 · כ״א בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="4" data-d="41" title="נבו פלוס · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בקו">✔</td><td class="cell st-V" data-s="4" data-d="42" title="נבו פלוס · 31/1 · כ״ג בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="43" title="נבו פלוס · 1/2 · כ״ד בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="4" data-d="44" title="נבו פלוס · 2/2 · כ״ה בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="4" data-d="45" title="נבו פלוס · 3/2 · כ״ו בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="4" data-d="46" title="נבו פלוס · 4/2 · כ״ז בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="4" data-d="47" title="נבו פלוס · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="4" data-d="48" title="נבו פלוס · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="4" data-d="49" title="נבו פלוס · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="4" data-d="50" title="נבו פלוס · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-4">24</td><td class="sumcol pass" id="req-4">✓</td></tr><tr data-s="5"><td class="namecol"><select class="grp" data-s="5" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A">מסגרת א</option><option value="B" selected="">מסגרת ב</option><option value="M">ידני</option></select>צבי ישי אינפלד <span class="tag">סמ"פ ב'</span></td><td class="cell holiday st-A" data-s="5" data-d="0" title="צבי ישי אינפלד · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="5" data-d="1" title="צבי ישי אינפלד · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="2" title="צבי ישי אינפלד · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="3" title="צבי ישי אינפלד · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="5" data-d="4" title="צבי ישי אינפלד · 24/12 · י״ד בטבת תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="5" data-d="5" title="צבי ישי אינפלד · 25/12 · ט״ו בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="5" data-d="6" title="צבי ישי אינפלד · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בית">H</td><td class="cell st-H" data-s="5" data-d="7" title="צבי ישי אינפלד · 27/12 · י״ז בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="5" data-d="8" title="צבי ישי אינפלד · 28/12 · י״ח בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="5" data-d="9" title="צבי ישי אינפלד · 29/12 · י״ט בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="5" data-d="10" title="צבי ישי אינפלד · 30/12 · כ׳ בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="11" title="צבי ישי אינפלד · 31/12 · כ״א בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="5" data-d="12" title="צבי ישי אינפלד · 1/1 · כ״ב בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="5" data-d="13" title="צבי ישי אינפלד · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בקו">✔</td><td class="cell st-V" data-s="5" data-d="14" title="צבי ישי אינפלד · 3/1 · כ״ד בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="15" title="צבי ישי אינפלד · 4/1 · כ״ה בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="16" title="צבי ישי אינפלד · 5/1 · כ״ו בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="5" data-d="17" title="צבי ישי אינפלד · 6/1 · כ״ז בטבת תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="5" data-d="18" title="צבי ישי אינפלד · 7/1 · כ״ח בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="5" data-d="19" title="צבי ישי אינפלד · 8/1 · כ״ט בטבת תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="5" data-d="20" title="צבי ישי אינפלד · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בית">H</td><td class="cell st-H" data-s="5" data-d="21" title="צבי ישי אינפלד · 10/1 · ב׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="5" data-d="22" title="צבי ישי אינפלד · 11/1 · ג׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="5" data-d="23" title="צבי ישי אינפלד · 12/1 · ד׳ בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="5" data-d="24" title="צבי ישי אינפלד · 13/1 · ה׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="25" title="צבי ישי אינפלד · 14/1 · ו׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="5" data-d="26" title="צבי ישי אינפלד · 15/1 · ז׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="5" data-d="27" title="צבי ישי אינפלד · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בקו">✔</td><td class="cell st-V" data-s="5" data-d="28" title="צבי ישי אינפלד · 17/1 · ט׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="29" title="צבי ישי אינפלד · 18/1 · י׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="30" title="צבי ישי אינפלד · 19/1 · י״א בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="5" data-d="31" title="צבי ישי אינפלד · 20/1 · י״ב בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="5" data-d="32" title="צבי ישי אינפלד · 21/1 · י״ג בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="5" data-d="33" title="צבי ישי אינפלד · 22/1 · י״ד בשבט תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="5" data-d="34" title="צבי ישי אינפלד · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בית">H</td><td class="cell st-H" data-s="5" data-d="35" title="צבי ישי אינפלד · 24/1 · ט״ז בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="5" data-d="36" title="צבי ישי אינפלד · 25/1 · י״ז בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="5" data-d="37" title="צבי ישי אינפלד · 26/1 · י״ח בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="5" data-d="38" title="צבי ישי אינפלד · 27/1 · י״ט בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="39" title="צבי ישי אינפלד · 28/1 · כ׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="5" data-d="40" title="צבי ישי אינפלד · 29/1 · כ״א בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="5" data-d="41" title="צבי ישי אינפלד · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בקו">✔</td><td class="cell st-V" data-s="5" data-d="42" title="צבי ישי אינפלד · 31/1 · כ״ג בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="43" title="צבי ישי אינפלד · 1/2 · כ״ד בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="5" data-d="44" title="צבי ישי אינפלד · 2/2 · כ״ה בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="5" data-d="45" title="צבי ישי אינפלד · 3/2 · כ״ו בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="5" data-d="46" title="צבי ישי אינפלד · 4/2 · כ״ז בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="5" data-d="47" title="צבי ישי אינפלד · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="5" data-d="48" title="צבי ישי אינפלד · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="5" data-d="49" title="צבי ישי אינפלד · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="5" data-d="50" title="צבי ישי אינפלד · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-5">24</td><td class="sumcol pass" id="req-5">✓</td></tr><tr data-s="6"><td class="namecol"><select class="grp" data-s="6" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A">מסגרת א</option><option value="B" selected="">מסגרת ב</option><option value="M">ידני</option></select>עמית ניסטנפובר</td><td class="cell holiday st-A" data-s="6" data-d="0" title="עמית ניסטנפובר · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="6" data-d="1" title="עמית ניסטנפובר · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="2" title="עמית ניסטנפובר · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="3" title="עמית ניסטנפובר · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="6" data-d="4" title="עמית ניסטנפובר · 24/12 · י״ד בטבת תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="6" data-d="5" title="עמית ניסטנפובר · 25/12 · ט״ו בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="6" data-d="6" title="עמית ניסטנפובר · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בית">H</td><td class="cell st-H" data-s="6" data-d="7" title="עמית ניסטנפובר · 27/12 · י״ז בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="6" data-d="8" title="עמית ניסטנפובר · 28/12 · י״ח בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="6" data-d="9" title="עמית ניסטנפובר · 29/12 · י״ט בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="6" data-d="10" title="עמית ניסטנפובר · 30/12 · כ׳ בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="11" title="עמית ניסטנפובר · 31/12 · כ״א בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="6" data-d="12" title="עמית ניסטנפובר · 1/1 · כ״ב בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="6" data-d="13" title="עמית ניסטנפובר · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בקו">✔</td><td class="cell st-V" data-s="6" data-d="14" title="עמית ניסטנפובר · 3/1 · כ״ד בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="15" title="עמית ניסטנפובר · 4/1 · כ״ה בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="16" title="עמית ניסטנפובר · 5/1 · כ״ו בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="6" data-d="17" title="עמית ניסטנפובר · 6/1 · כ״ז בטבת תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="6" data-d="18" title="עמית ניסטנפובר · 7/1 · כ״ח בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="6" data-d="19" title="עמית ניסטנפובר · 8/1 · כ״ט בטבת תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="6" data-d="20" title="עמית ניסטנפובר · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בית">H</td><td class="cell st-H" data-s="6" data-d="21" title="עמית ניסטנפובר · 10/1 · ב׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="6" data-d="22" title="עמית ניסטנפובר · 11/1 · ג׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="6" data-d="23" title="עמית ניסטנפובר · 12/1 · ד׳ בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="6" data-d="24" title="עמית ניסטנפובר · 13/1 · ה׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="25" title="עמית ניסטנפובר · 14/1 · ו׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="6" data-d="26" title="עמית ניסטנפובר · 15/1 · ז׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="6" data-d="27" title="עמית ניסטנפובר · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בקו">✔</td><td class="cell st-V" data-s="6" data-d="28" title="עמית ניסטנפובר · 17/1 · ט׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="29" title="עמית ניסטנפובר · 18/1 · י׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="30" title="עמית ניסטנפובר · 19/1 · י״א בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="6" data-d="31" title="עמית ניסטנפובר · 20/1 · י״ב בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="6" data-d="32" title="עמית ניסטנפובר · 21/1 · י״ג בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="6" data-d="33" title="עמית ניסטנפובר · 22/1 · י״ד בשבט תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="6" data-d="34" title="עמית ניסטנפובר · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בית">H</td><td class="cell st-H" data-s="6" data-d="35" title="עמית ניסטנפובר · 24/1 · ט״ז בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="6" data-d="36" title="עמית ניסטנפובר · 25/1 · י״ז בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="6" data-d="37" title="עמית ניסטנפובר · 26/1 · י״ח בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="6" data-d="38" title="עמית ניסטנפובר · 27/1 · י״ט בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="39" title="עמית ניסטנפובר · 28/1 · כ׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="6" data-d="40" title="עמית ניסטנפובר · 29/1 · כ״א בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="6" data-d="41" title="עמית ניסטנפובר · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בקו">✔</td><td class="cell st-V" data-s="6" data-d="42" title="עמית ניסטנפובר · 31/1 · כ״ג בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="43" title="עמית ניסטנפובר · 1/2 · כ״ד בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="6" data-d="44" title="עמית ניסטנפובר · 2/2 · כ״ה בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="6" data-d="45" title="עמית ניסטנפובר · 3/2 · כ״ו בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="6" data-d="46" title="עמית ניסטנפובר · 4/2 · כ״ז בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="6" data-d="47" title="עמית ניסטנפובר · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="6" data-d="48" title="עמית ניסטנפובר · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="6" data-d="49" title="עמית ניסטנפובר · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="6" data-d="50" title="עמית ניסטנפובר · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-3">24</td><td class="sumcol pass" id="req-3">✓</td></tr><tr data-s="7"><td class="namecol"><select class="grp" data-s="7" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A">מסגרת א</option><option value="B" selected="">מסגרת ב</option><option value="M">ידני</option></select>ארז קלדרון</td><td class="cell holiday st-A" data-s="7" data-d="0" title="ארז קלדרון · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="7" data-d="1" title="ארז קלדרון · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="2" title="ארז קלדרון · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="3" title="ארז קלדרון · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="7" data-d="4" title="ארז קלדרון · 24/12 · י״ד בטבת תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="7" data-d="5" title="ארז קלדרון · 25/12 · ט״ו בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="7" data-d="6" title="ארז קלדרון · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בית">H</td><td class="cell st-H" data-s="7" data-d="7" title="ארז קלדרון · 27/12 · י״ז בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="7" data-d="8" title="ארז קלדרון · 28/12 · י״ח בטבת תשפ״ז · בית">H</td><td class="cell st-A" data-s="7" data-d="9" title="ארז קלדרון · 29/12 · י״ט בטבת תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="7" data-d="10" title="ארז קלדרון · 30/12 · כ׳ בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="11" title="ארז קלדרון · 31/12 · כ״א בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="7" data-d="12" title="ארז קלדרון · 1/1 · כ״ב בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="7" data-d="13" title="ארז קלדרון · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בקו">✔</td><td class="cell st-V" data-s="7" data-d="14" title="ארז קלדרון · 3/1 · כ״ד בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="15" title="ארז קלדרון · 4/1 · כ״ה בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="16" title="ארז קלדרון · 5/1 · כ״ו בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="7" data-d="17" title="ארז קלדרון · 6/1 · כ״ז בטבת תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="7" data-d="18" title="ארז קלדרון · 7/1 · כ״ח בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="7" data-d="19" title="ארז קלדרון · 8/1 · כ״ט בטבת תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="7" data-d="20" title="ארז קלדרון · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בית">H</td><td class="cell st-H" data-s="7" data-d="21" title="ארז קלדרון · 10/1 · ב׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="7" data-d="22" title="ארז קלדרון · 11/1 · ג׳ בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="7" data-d="23" title="ארז קלדרון · 12/1 · ד׳ בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="7" data-d="24" title="ארז קלדרון · 13/1 · ה׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="25" title="ארז קלדרון · 14/1 · ו׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="7" data-d="26" title="ארז קלדרון · 15/1 · ז׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="7" data-d="27" title="ארז קלדרון · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בקו">✔</td><td class="cell st-V" data-s="7" data-d="28" title="ארז קלדרון · 17/1 · ט׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="29" title="ארז קלדרון · 18/1 · י׳ בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="30" title="ארז קלדרון · 19/1 · י״א בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="7" data-d="31" title="ארז קלדרון · 20/1 · י״ב בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="7" data-d="32" title="ארז קלדרון · 21/1 · י״ג בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="7" data-d="33" title="ארז קלדרון · 22/1 · י״ד בשבט תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="7" data-d="34" title="ארז קלדרון · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בית">H</td><td class="cell st-H" data-s="7" data-d="35" title="ארז קלדרון · 24/1 · ט״ז בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="7" data-d="36" title="ארז קלדרון · 25/1 · י״ז בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="7" data-d="37" title="ארז קלדרון · 26/1 · י״ח בשבט תשפ״ז · מגיע">↩</td><td class="cell st-V" data-s="7" data-d="38" title="ארז קלדרון · 27/1 · י״ט בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="39" title="ארז קלדרון · 28/1 · כ׳ בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="7" data-d="40" title="ארז קלדרון · 29/1 · כ״א בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="7" data-d="41" title="ארז קלדרון · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בקו">✔</td><td class="cell st-V" data-s="7" data-d="42" title="ארז קלדרון · 31/1 · כ״ג בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="43" title="ארז קלדרון · 1/2 · כ״ד בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="7" data-d="44" title="ארז קלדרון · 2/2 · כ״ה בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="7" data-d="45" title="ארז קלדרון · 3/2 · כ״ו בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="7" data-d="46" title="ארז קלדרון · 4/2 · כ״ז בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="7" data-d="47" title="ארז קלדרון · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="7" data-d="48" title="ארז קלדרון · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="7" data-d="49" title="ארז קלדרון · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="7" data-d="50" title="ארז קלדרון · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-7">24</td><td class="sumcol pass" id="req-7">✓</td></tr><tr data-s="8"><td class="namecol"><select class="grp" data-s="8" title="שיוך למסגרת – מחיל את לוח היציאות שלה"><option value="A">מסגרת א</option><option value="B">מסגרת ב</option><option value="M" selected="">ידני</option></select>יותם שלו</td><td class="cell holiday st-A" data-s="8" data-d="0" title="יותם שלו · 20/12 · י׳ בטבת תשפ״ז · צום עשרה בטבת · מגיע">↩</td><td class="cell st-V" data-s="8" data-d="1" title="יותם שלו · 21/12 · י״א בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="2" title="יותם שלו · 22/12 · י״ב בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="3" title="יותם שלו · 23/12 · י״ג בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="4" title="יותם שלו · 24/12 · י״ד בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="8" data-d="5" title="יותם שלו · 25/12 · ט״ו בטבת תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="8" data-d="6" title="יותם שלו · 26/12 · ט״ז בטבת תשפ״ז · פ׳ ויחי · בקו">✔</td><td class="cell st-V" data-s="8" data-d="7" title="יותם שלו · 27/12 · י״ז בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="8" title="יותם שלו · 28/12 · י״ח בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="9" title="יותם שלו · 29/12 · י״ט בטבת תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="10" title="יותם שלו · 30/12 · כ׳ בטבת תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="8" data-d="11" title="יותם שלו · 31/12 · כ״א בטבת תשפ״ז · יוצא">↪</td><td class="cell shabbat st-H" data-s="8" data-d="12" title="יותם שלו · 1/1 · כ״ב בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="8" data-d="13" title="יותם שלו · 2/1 · כ״ג בטבת תשפ״ז · פ׳ שמות · בית">H</td><td class="cell st-H" data-s="8" data-d="14" title="יותם שלו · 3/1 · כ״ד בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="15" title="יותם שלו · 4/1 · כ״ה בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="16" title="יותם שלו · 5/1 · כ״ו בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="17" title="יותם שלו · 6/1 · כ״ז בטבת תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="18" title="יותם שלו · 7/1 · כ״ח בטבת תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="8" data-d="19" title="יותם שלו · 8/1 · כ״ט בטבת תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="8" data-d="20" title="יותם שלו · 9/1 · א׳ בשבט תשפ״ז · ר״ח שבט · פ׳ וארא · בית">H</td><td class="cell st-H" data-s="8" data-d="21" title="יותם שלו · 10/1 · ב׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="22" title="יותם שלו · 11/1 · ג׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="23" title="יותם שלו · 12/1 · ד׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="24" title="יותם שלו · 13/1 · ה׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="25" title="יותם שלו · 14/1 · ו׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="8" data-d="26" title="יותם שלו · 15/1 · ז׳ בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="8" data-d="27" title="יותם שלו · 16/1 · ח׳ בשבט תשפ״ז · פ׳ בא · בית">H</td><td class="cell st-H" data-s="8" data-d="28" title="יותם שלו · 17/1 · ט׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="29" title="יותם שלו · 18/1 · י׳ בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="30" title="יותם שלו · 19/1 · י״א בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="31" title="יותם שלו · 20/1 · י״ב בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="32" title="יותם שלו · 21/1 · י״ג בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="8" data-d="33" title="יותם שלו · 22/1 · י״ד בשבט תשפ״ז · בית">H</td><td class="cell shabbat holiday st-H" data-s="8" data-d="34" title="יותם שלו · 23/1 · ט״ו בשבט תשפ״ז · ט״ו בשבט · פ׳ בשלח · בית">H</td><td class="cell st-H" data-s="8" data-d="35" title="יותם שלו · 24/1 · ט״ז בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="36" title="יותם שלו · 25/1 · י״ז בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="37" title="יותם שלו · 26/1 · י״ח בשבט תשפ״ז · בית">H</td><td class="cell st-H" data-s="8" data-d="38" title="יותם שלו · 27/1 · י״ט בשבט תשפ״ז · בית">H</td><td class="cell st-A" data-s="8" data-d="39" title="יותם שלו · 28/1 · כ׳ בשבט תשפ״ז · מגיע">↩</td><td class="cell shabbat st-V" data-s="8" data-d="40" title="יותם שלו · 29/1 · כ״א בשבט תשפ״ז · בקו">✔</td><td class="cell shabbat st-V" data-s="8" data-d="41" title="יותם שלו · 30/1 · כ״ב בשבט תשפ״ז · פ׳ יתרו · בקו">✔</td><td class="cell st-V" data-s="8" data-d="42" title="יותם שלו · 31/1 · כ״ג בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="43" title="יותם שלו · 1/2 · כ״ד בשבט תשפ״ז · בקו">✔</td><td class="cell st-V" data-s="8" data-d="44" title="יותם שלו · 2/2 · כ״ה בשבט תשפ״ז · בקו">✔</td><td class="cell st-D" data-s="8" data-d="45" title="יותם שלו · 3/2 · כ״ו בשבט תשפ״ז · יוצא">↪</td><td class="cell st-H" data-s="8" data-d="46" title="יותם שלו · 4/2 · כ״ז בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="8" data-d="47" title="יותם שלו · 5/2 · כ״ח בשבט תשפ״ז · בית">H</td><td class="cell shabbat st-H" data-s="8" data-d="48" title="יותם שלו · 6/2 · כ״ט בשבט תשפ״ז · פ׳ משפטים · בית">H</td><td class="cell holiday st-A" data-s="8" data-d="49" title="יותם שלו · 7/2 · ל׳ בשבט תשפ״ז · ר״ח אדר א׳ · מגיע">↩</td><td class="cell holiday st-D" data-s="8" data-d="50" title="יותם שלו · 8/2 · א׳ באדר א׳ תשפ״ז · ר״ח אדר א׳ · יוצא">↪</td><td class="sumcol" id="sum-8">13</td><td class="sumcol fail" id="req-8">חסר 11</td></tr></tbody><tfoot><tr class="cnt-main"><td class="namecol">סה"כ (ללא ישי/נבו)</td><td id="cnt-0" title="בוקר: 0 · ערב: 7" class="na">0</td><td id="cnt-1" title="בוקר: 7 · ערב: 7" class="na">7</td><td id="cnt-2" title="בוקר: 7 · ערב: 7" class="na">7</td><td id="cnt-3" title="בוקר: 7 · ערב: 7" class="na">7</td><td id="cnt-4" title="בוקר: 7 · ערב: 4" class="ok">4</td><td id="cnt-5" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-6" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-7" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-8" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-9" title="בוקר: 4 · ערב: 7" class="ok">4</td><td id="cnt-10" title="בוקר: 7 · ערב: 4" class="ok">4</td><td id="cnt-11" title="בוקר: 4 · ערב: 3" class="ok">3</td><td id="cnt-12" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-13" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-14" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-15" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-16" title="בוקר: 3 · ערב: 6" class="ok">3</td><td id="cnt-17" title="בוקר: 6 · ערב: 3" class="ok">3</td><td id="cnt-18" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-19" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-20" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-21" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-22" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-23" title="בוקר: 3 · ערב: 6" class="ok">3</td><td id="cnt-24" title="בוקר: 6 · ערב: 3" class="ok">3</td><td id="cnt-25" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-26" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-27" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-28" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-29" title="בוקר: 3 · ערב: 4" class="ok">3</td><td id="cnt-30" title="בוקר: 4 · ערב: 6" class="ok">4</td><td id="cnt-31" title="בוקר: 6 · ערב: 3" class="ok">3</td><td id="cnt-32" title="בוקר: 2 · ערב: 3" class="warn">2</td><td id="cnt-33" title="בוקר: 2 · ערב: 2" class="warn">2</td><td id="cnt-34" title="בוקר: 2 · ערב: 2" class="warn">2</td><td id="cnt-35" title="בוקר: 2 · ערב: 3" class="warn">2</td><td id="cnt-36" title="בוקר: 3 · ערב: 3" class="ok">3</td><td id="cnt-37" title="בוקר: 3 · ערב: 6" class="ok">3</td><td id="cnt-38" title="בוקר: 6 · ערב: 4" class="ok">4</td><td id="cnt-39" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-40" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-41" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-42" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-43" title="בוקר: 4 · ערב: 4" class="ok">4</td><td id="cnt-44" title="בוקר: 4 · ערב: 7" class="ok">4</td><td id="cnt-45" title="בוקר: 7 · ערב: 3" class="ok">3</td><td id="cnt-46" title="בוקר: 3 · ערב: 0" class="na">0</td><td id="cnt-47" title="בוקר: 0 · ערב: 0" class="na">0</td><td id="cnt-48" title="בוקר: 0 · ערב: 0" class="na">0</td><td id="cnt-49" title="בוקר: 0 · ערב: 7" class="na">0</td><td id="cnt-50" title="בוקר: 7 · ערב: 0" class="na">0</td><td class="sumcol" colspan="2"></td></tr><tr class="cnt-all"><td class="namecol">סה"כ בבסיס (כולם)</td><td id="all-0" title="בוקר: 0 · ערב: 9">0</td><td id="all-1" title="בוקר: 9 · ערב: 9">9</td><td id="all-2" title="בוקר: 9 · ערב: 9">9</td><td id="all-3" title="בוקר: 9 · ערב: 9">9</td><td id="all-4" title="בוקר: 9 · ערב: 5">5</td><td id="all-5" title="בוקר: 5 · ערב: 5">5</td><td id="all-6" title="בוקר: 5 · ערב: 5">5</td><td id="all-7" title="בוקר: 5 · ערב: 5">5</td><td id="all-8" title="בוקר: 5 · ערב: 5">5</td><td id="all-9" title="בוקר: 5 · ערב: 9">5</td><td id="all-10" title="בוקר: 9 · ערב: 6">6</td><td id="all-11" title="בוקר: 6 · ערב: 4">4</td><td id="all-12" title="בוקר: 4 · ערב: 4">4</td><td id="all-13" title="בוקר: 4 · ערב: 4">4</td><td id="all-14" title="בוקר: 4 · ערב: 4">4</td><td id="all-15" title="בוקר: 4 · ערב: 5">4</td><td id="all-16" title="בוקר: 5 · ערב: 8">5</td><td id="all-17" title="בוקר: 8 · ערב: 4">4</td><td id="all-18" title="בוקר: 4 · ערב: 4">4</td><td id="all-19" title="בוקר: 4 · ערב: 4">4</td><td id="all-20" title="בוקר: 4 · ערב: 4">4</td><td id="all-21" title="בוקר: 4 · ערב: 4">4</td><td id="all-22" title="בוקר: 4 · ערב: 4">4</td><td id="all-23" title="בוקר: 4 · ערב: 8">4</td><td id="all-24" title="בוקר: 8 · ערב: 5">5</td><td id="all-25" title="בוקר: 5 · ערב: 4">4</td><td id="all-26" title="בוקר: 4 · ערב: 4">4</td><td id="all-27" title="בוקר: 4 · ערב: 4">4</td><td id="all-28" title="בוקר: 4 · ערב: 4">4</td><td id="all-29" title="בוקר: 4 · ערב: 6">4</td><td id="all-30" title="בוקר: 6 · ערב: 8">6</td><td id="all-31" title="בוקר: 8 · ערב: 4">4</td><td id="all-32" title="בוקר: 3 · ערב: 4">3</td><td id="all-33" title="בוקר: 3 · ערב: 3">3</td><td id="all-34" title="בוקר: 3 · ערב: 3">3</td><td id="all-35" title="בוקר: 3 · ערב: 4">3</td><td id="all-36" title="בוקר: 4 · ערב: 4">4</td><td id="all-37" title="בוקר: 4 · ערב: 8">4</td><td id="all-38" title="בוקר: 8 · ערב: 6">6</td><td id="all-39" title="בוקר: 6 · ערב: 5">5</td><td id="all-40" title="בוקר: 5 · ערב: 5">5</td><td id="all-41" title="בוקר: 5 · ערב: 5">5</td><td id="all-42" title="בוקר: 5 · ערב: 5">5</td><td id="all-43" title="בוקר: 5 · ערב: 6">5</td><td id="all-44" title="בוקר: 6 · ערב: 9">6</td><td id="all-45" title="בוקר: 9 · ערב: 4">4</td><td id="all-46" title="בוקר: 4 · ערב: 0">0</td><td id="all-47" title="בוקר: 0 · ערב: 0">0</td><td id="all-48" title="בוקר: 0 · ערב: 0">0</td><td id="all-49" title="בוקר: 0 · ערב: 9">0</td><td id="all-50" title="בוקר: 9 · ערב: 0">0</td><td class="sumcol" colspan="2"></td></tr></tfoot></table></div>
+  <div class="rules">
+    <b>כללי עבודה:</b>
+    בכל רגע נתון <b>3 אנשי חפ"ק</b> בקו (לא כולל ישי רז ונבו פלוס) · בשעת הדחק הותר צמד ·
+    ישי רז (מ"פ) יוצא וחוזר עם מסגרת א, נבו פלוס (סמ"פ) עם מסגרת ב – מכאן סבב השבתות שלהם (ישי: 25–26/12, 8–9/1, 22–23/1 · נבו: 1–2/1, 15–16/1, 29–30/1); שניהם אינם נספרים בסה"כ ·
+    יותם שלו: 20–31/12 ועוד 28/1–3/2 ·
+    יום יציאה (12:00) נספר יום בית, יום חזרה (14:00) נספר יום צבא ·
+    שורת הסה"כ בתחתית = המינימום במהלך היום: מינימום בין כוח הבוקר (בקו + יוצאים) לכוח הערב (בקו + מגיעים) ·
+    9–16/2 ימי ריענון (מי שביצע 24 ימים מקבל 8 ימים מלאים).
+    <br><b>מועדים בתקופה:</b> <span id="holidayList">צום עשרה בטבת – 20/12 (י׳ בטבת) · ר״ח שבט – 9/1 (א׳ בשבט) · ט״ו בשבט – 23/1 (ט״ו בשבט) · ר״ח אדר א׳ – 7/2 (ל׳ בשבט) · ר״ח אדר א׳ – 8/2 (א׳ באדר א׳)</span>
+  </div>
+</div>
+<script type="application/json" id="embeddedState">{"stamp":"2026-12-03T22:53:38.539Z","groups":["A","A","A","A","B","B","B","B","M"],"grid":[["A","V","V","V","V","V","V","V","V","V","V","D","H","H","H","A","V","V","V","V","V","V","V","V","V","D","H","H","H","A","V","V","V","V","V","V","V","V","V","D","H","H","H","A","V","V","D","H","H","A","D"],["A","V","V","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","A","V","V","A","H","H","A","V","V","V","D","H","H","H","H","A","V","D","H","H","A","D"],["A","V","V","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","D","H","H","A","D"],["A","V","V","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","D","H","H","A","D"],["A","V","V","V","D","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","A","D"],["A","V","V","V","D","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","A","D"],["A","V","V","V","D","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","A","D"],["A","V","V","V","D","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","H","H","A","V","V","V","V","V","V","V","D","H","H","H","A","D"],["A","V","V","V","V","V","V","V","V","V","V","D","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","V","V","V","V","V","D","H","H","H","A","D"]]}</script>
+<script>
+(function(){
+"use strict";
+var START = new Date(2026,11,20);          // 20/12/2026
+var DAYS  = 51;                             // עד 8/2/2027
+var WIN_FROM = 4, WIN_TO = 45;              // חלון 42 הימים: 24/12–3/2
+var DOW = ["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
+var MONTHS = ["ינו׳","פבר׳","מרץ","אפר׳","מאי","יונ׳","יול׳","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"];
+var ORDER = ["V","A","D","H","G","X",""];
+var LABEL = {"V":"בקו","A":"מגיע","D":"יוצא","H":"בית","G":"גימלים","X":"X","":""};
+var GLYPH = {"V":"✔","A":"↩","D":"↪","H":"H","G":"ג","X":"X","":""};
+var LSKEY = "palsar646-attendance-v3";
+
+var GROUPS = {"A":"מסגרת א","B":"מסגרת ב","M":"ידני"};
+
+// excluded = לא נספר בסה"כ היומי · plan = לוח אישי במקום לוח המסגרת
+var soldiers = [
+  {name:"ישי רז",          role:"מ\"פ", group:"A", excluded:true},
+  {name:"אבשלום שפר",      group:"A"},
+  {name:"אריאל מור יוסף",  group:"A"},
+  {name:"אברהם צבי איזנר", group:"A"},
+  {name:"נבו פלוס",        role:"סמ\"פ", group:"B", excluded:true},
+  {name:"צבי ישי אינפלד",  role:"סמ\"פ ב'",  group:"B"},
+  {name:"עמית ניסטנפובר",  group:"B"},
+  {name:"ארז קלדרון",      group:"B"},
+  {name:"יותם שלו",        group:"M",
+   plan:[[4,10,"V"],[11,11,"D"],[39,39,"A"],[40,44,"V"],[45,45,"D"]]}   // 20–31/12 + 28/1–3/2
+];
+
+function dateAt(i){ var d=new Date(START); d.setDate(d.getDate()+i); return d; }
+function fill(row,a,b,st){ for(var i=a;i<=b;i++) row[i]=st; }
+
+// ---- לוח עברי ומועדים ----
+var HMONTH = {"Tishri":"תשרי","Heshvan":"חשוון","Kislev":"כסלו","Tevet":"טבת","Shevat":"שבט","Adar":"אדר","Adar I":"אדר א׳","Adar II":"אדר ב׳","Nisan":"ניסן","Iyar":"אייר","Sivan":"סיוון","Tamuz":"תמוז","Av":"אב","Elul":"אלול"};
+var PARASHA = {6:"ויחי",13:"שמות",20:"וארא",27:"בא",34:"בשלח",41:"יתרו",48:"משפטים"};
+var hebFmt = null;
+try{
+  hebFmt = new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"});
+  if(hebFmt.resolvedOptions().calendar!=="hebrew") hebFmt=null;
+}catch(e){ hebFmt=null; }
+
+function gematria(n){
+  var H=["","ק","ר","ש","ת","תק","תר","תש","תת","תתק"], T=["","י","כ","ל","מ","נ","ס","ע","פ","צ"], U=["","א","ב","ג","ד","ה","ו","ז","ח","ט"];
+  n%=1000;
+  var r=n%100;
+  var s=H[Math.floor(n/100)] + (r===15?"טו":r===16?"טז":T[Math.floor(r/10)]+U[r%10]);
+  return s.length>1 ? s.slice(0,-1)+"״"+s.slice(-1) : s+"׳";
+}
+function hebAt(i){
+  if(!hebFmt) return null;
+  var o={};
+  hebFmt.formatToParts(dateAt(i)).forEach(function(p){ o[p.type]=p.value; });
+  var d=parseInt(o.day,10), y=parseInt(o.year,10);
+  if(!d||!y||!o.month) return null;
+  return {d:d, m:o.month, y:y, mName:HMONTH[o.month]||o.month};
+}
+function parashaAt(i){ return PARASHA[i] ? "פ׳ "+PARASHA[i] : ""; }
+var HEB=[], HOLIDAY=[], EVENT=[];
+(function(){
+  for(var i=0;i<DAYS;i++) HEB.push(hebAt(i));
+  for(i=0;i<DAYS;i++){
+    var h=HEB[i], hol="";
+    if(h){
+      if(h.m==="Tevet" && h.d===10) hol="צום עשרה בטבת";
+      else if(h.m==="Shevat" && h.d===15) hol="ט״ו בשבט";
+      else if(h.d===1) hol="ר״ח "+h.mName;
+      else if(h.d===30){ var nx=hebAt(i+1); hol="ר״ח "+(nx?nx.mName:""); }
+    }
+    HOLIDAY.push(hol);
+    EVENT.push([hol, parashaAt(i)].filter(Boolean).join(" · "));
+  }
+})();
+function hebStr(i){ var h=HEB[i]; return h ? gematria(h.d)+" ב"+h.mName+" "+gematria(h.y) : ""; }
+function dayClass(i){ var w=dateAt(i).getDay(); return ((w===5||w===6)?"shabbat":"")+(HOLIDAY[i]?" holiday":""); }
+function dayTitle(i){ return [fmtDate(i), hebStr(i), EVENT[i]].filter(Boolean).join(" · "); }
+document.getElementById("holidayList").textContent = HOLIDAY.map(function(h,i){
+  return h ? h+" – "+fmtDate(i)+" ("+gematria(HEB[i].d)+" ב"+HEB[i].mName+")" : "";
+}).filter(Boolean).join(" · ") || "אין";
+
+// ---- לוחות יציאות ----
+function templateRow(group){
+  var r=[]; for(var i=0;i<DAYS;i++) r.push("H");
+  r[0]="A"; fill(r,1,3,"V");      // גיוס + אל"ת
+  r[49]="A"; r[50]="D";           // זיכויים ועיבוד
+  if(group==="B"){                // יוצאת כבר בחמישי 24/12 בלי לעלות לגזרה
+    r[4]="D";
+    r[9]="A";  fill(r,10,16,"V"); r[17]="D";
+    r[23]="A"; fill(r,24,30,"V"); r[31]="D";
+    r[37]="A"; fill(r,38,44,"V"); r[45]="D";
+  } else if(group==="A"){         // עולה לקו 24/12
+    fill(r,4,9,"V"); r[10]="D";
+    r[16]="A"; fill(r,17,23,"V"); r[24]="D";
+    r[30]="A"; fill(r,31,37,"V"); r[38]="D";
+    r[44]="A"; r[45]="V"; r[46]="D";
+  }
+  return r;
+}
+function defaultState(){
+  return {
+    groups: soldiers.map(function(s){ return s.group; }),
+    grid: soldiers.map(function(s){
+      var r=templateRow(s.group);
+      (s.plan||[]).forEach(function(p){ fill(r,p[0],p[1],p[2]); });
+      return r;
+    })
+  };
+}
+function validState(st){
+  return !!st && Array.isArray(st.groups) && st.groups.length===soldiers.length &&
+         Array.isArray(st.grid) && st.grid.length===soldiers.length &&
+         st.grid.every(function(r){ return Array.isArray(r) && r.length===DAYS; });
+}
+// מצב שהוטמע בקובץ ע"י "שמור עותק להפצה" (ריק בקובץ המקורי)
+var EMBED = (function(){
+  try{
+    var st = JSON.parse(document.getElementById("embeddedState").textContent || "null");
+    if(validState(st) && st.stamp) return st;
+  }catch(e){}
+  return null;
+})();
+// לכל עותק מקום שמירה משלו בדפדפן, כך שעריכות בעותק אחד לא דורסות עותק אחר
+var STORE_KEY = LSKEY + (EMBED ? ":"+EMBED.stamp : "");
+function baseState(){
+  if(!EMBED) return defaultState();
+  return {groups: EMBED.groups.slice(), grid: EMBED.grid.map(function(r){ return r.slice(); })};
+}
+function loadState(){
+  try{
+    var st = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if(validState(st)) return st;
+  }catch(e){}
+  return baseState();
+}
+var state = loadState(), grid = state.grid, groups = state.groups;
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({groups:groups, grid:grid})); }catch(e){} }
+
+function phaseOf(i){
+  if(i<=3)  return {cls:"ph-alt", name:"אל\"ת"};
+  if(i<=45) return {cls:"ph-line", name:"תעסוקה בקו (42)"};
+  if(i<=48) return {cls:"ph-down", name:"ירידה וסופ\"ש"};
+  return {cls:"ph-proc", name:"זיכויים ועיבוד"};
+}
+
+function groupSelect(si){
+  var h='<select class="grp" data-s="'+si+'" title="שיוך למסגרת – מחיל את לוח היציאות שלה">';
+  Object.keys(GROUPS).forEach(function(k){
+    h+='<option value="'+k+'"'+(groups[si]===k?' selected':'')+'>'+GROUPS[k]+'</option>';
+  });
+  return h+'</select>';
+}
+
+function buildTable(){
+  var html = '<table id="tbl"><thead>';
+  var i, d;
+  // חודשים לועזיים
+  html += '<tr class="r-month"><th class="namecol">חייל</th>';
+  i=0;
+  while(i<DAYS){
+    var m = dateAt(i).getMonth(), span=0, j=i;
+    while(j<DAYS && dateAt(j).getMonth()===m){span++;j++;}
+    html += '<th colspan="'+span+'">'+MONTHS[m]+' '+(dateAt(i).getFullYear()%100)+'</th>'; i=j;
+  }
+  html += '<th class="sumcol" rowspan="5">ימי צבא<br>מתוך 42</th><th class="sumcol" rowspan="5">דרישה<br>≥24</th></tr>';
+  // חודשים עבריים
+  html += '<tr class="r-hmonth"><th class="namecol">חודש עברי</th>';
+  i=0;
+  while(i<DAYS){
+    var hm=HEB[i]?HEB[i].m:"", span3=0, j3=i;
+    while(j3<DAYS && (HEB[j3]?HEB[j3].m:"")===hm){span3++;j3++;}
+    var hl=HEB[i]?HEB[i].mName+' '+gematria(HEB[i].y):'';
+    html += '<th colspan="'+span3+'" title="'+hl+'">'+(span3>=4?hl:'')+'</th>'; i=j3;
+  }
+  html += '</tr>';
+  // שלבים
+  html += '<tr class="r-phase"><th class="namecol">שלב</th>';
+  i=0;
+  while(i<DAYS){
+    var p=phaseOf(i), span2=0, j2=i;
+    while(j2<DAYS && phaseOf(j2).name===p.name){span2++;j2++;}
+    html += '<th colspan="'+span2+'" class="'+p.cls+'">'+p.name+'</th>'; i=j2;
+  }
+  html += '</tr>';
+  // תאריך לועזי, יום בשבוע ותאריך עברי
+  html += '<tr class="r-date"><th class="namecol">תאריך · יום · עברי</th>';
+  for(i=0;i<DAYS;i++){
+    d=dateAt(i);
+    html += '<th class="'+dayClass(i)+'" title="'+dayTitle(i)+'">'+d.getDate()+'<span class="dw">'+DOW[d.getDay()]+'</span>'+
+            (HEB[i]?'<span class="hd">'+gematria(HEB[i].d)+'</span>':'')+'</th>';
+  }
+  html += '</tr>';
+  // מועדים ופרשת השבוע
+  html += '<tr class="r-event"><th class="namecol">מועדים ופרשת השבוע</th>';
+  for(i=0;i<DAYS;i++){
+    html += '<th class="'+dayClass(i)+'" title="'+dayTitle(i)+'">'+(EVENT[i]?'<span class="ev">'+[HOLIDAY[i],parashaAt(i)].filter(Boolean).join('<br>')+'</span>':'')+'</th>';
+  }
+  html += '</tr></thead><tbody>';
+  soldiers.forEach(function(s,si){
+    html += '<tr data-s="'+si+'"'+(s.excluded?' class="excluded"':'')+'>';
+    html += '<td class="namecol">'+groupSelect(si)+s.name+(s.role?' <span class="tag">'+s.role+'</span>':'')+'</td>';
+    for(var di=0;di<DAYS;di++){
+      html += '<td class="cell '+dayClass(di)+'" data-s="'+si+'" data-d="'+di+'"></td>';
+    }
+    html += '<td class="sumcol" id="sum-'+si+'"></td><td class="sumcol" id="req-'+si+'"></td></tr>';
+  });
+  html += '</tbody><tfoot>';
+  html += '<tr class="cnt-main"><td class="namecol">סה"כ (ללא ישי/נבו)</td>';
+  for(i=0;i<DAYS;i++) html += '<td id="cnt-'+i+'"></td>';
+  html += '<td class="sumcol" colspan="2"></td></tr>';
+  html += '<tr class="cnt-all"><td class="namecol">סה"כ בבסיס (כולם)</td>';
+  for(i=0;i<DAYS;i++) html += '<td id="all-'+i+'"></td>';
+  html += '<td class="sumcol" colspan="2"></td></tr>';
+  html += '</tfoot></table>';
+  document.getElementById("tablebox").innerHTML = html;
+}
+
+function renderCell(si,di){
+  var td = document.querySelector('td.cell[data-s="'+si+'"][data-d="'+di+'"]');
+  var st = grid[si][di];
+  ORDER.forEach(function(o){ td.classList.remove("st-"+o); });
+  td.classList.add("st-"+st);
+  td.textContent = GLYPH[st];
+  td.title = soldiers[si].name+" · "+dayTitle(di)+(st?" · "+LABEL[st]:"");
+}
+function fmtDate(i){ var d=dateAt(i); return d.getDate()+"/"+(d.getMonth()+1); }
+
+function recalc(){
+  for(var di=0;di<DAYS;di++){
+    var morning=0, evening=0, allMin=0, am=0, ae=0;
+    for(var si=0;si<soldiers.length;si++){
+      var st=grid[si][di];
+      var m=(st==="V"||st==="D")?1:0, e=(st==="V"||st==="A")?1:0;
+      if(!soldiers[si].excluded){ morning+=m; evening+=e; }
+      am+=m; ae+=e;
+    }
+    var mn=Math.min(morning,evening);
+    var td=document.getElementById("cnt-"+di);
+    td.textContent=mn;
+    td.title="בוקר: "+morning+" · ערב: "+evening;
+    td.className = (di<WIN_FROM||di>WIN_TO) ? "na" : (mn>=3?"ok":(mn===2?"warn":"bad"));
+    var ta=document.getElementById("all-"+di);
+    ta.textContent=Math.min(am,ae);
+    ta.title="בוקר: "+am+" · ערב: "+ae;
+  }
+  soldiers.forEach(function(s,si){
+    var army=0;
+    for(var di=WIN_FROM;di<=WIN_TO;di++){
+      var st=grid[si][di];
+      if(st==="V"||st==="A") army++;
+    }
+    var el=document.getElementById("sum-"+si);
+    el.textContent=army;
+    var rq=document.getElementById("req-"+si);
+    if(army>=24){ rq.textContent="✓"; rq.className="sumcol pass"; }
+    else { rq.textContent="חסר "+(24-army); rq.className="sumcol fail"; }
+  });
+}
+
+function setCell(si,di,st){ grid[si][di]=st; renderCell(si,di); recalc(); save(); }
+function cycleCell(si,di,back){
+  var cur=ORDER.indexOf(grid[si][di]);
+  var nxt=(cur + (back?ORDER.length-1:1)) % ORDER.length;
+  setCell(si,di,ORDER[nxt]);
+}
+
+var brush="cycle", painting=false;
+document.querySelectorAll(".brush").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".brush").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    brush=b.getAttribute("data-brush");
+  });
+});
+
+function attachEvents(){
+  var tbl=document.getElementById("tbl");
+  tbl.addEventListener("mousedown",function(ev){
+    var td=ev.target.closest("td.cell"); if(!td) return;
+    ev.preventDefault();
+    var si=+td.getAttribute("data-s"), di=+td.getAttribute("data-d");
+    if(ev.button===2) return;
+    if(brush==="cycle") cycleCell(si,di,false);
+    else { setCell(si,di,brush); painting=true; }
+  });
+  tbl.addEventListener("mouseover",function(ev){
+    if(!painting||brush==="cycle") return;
+    var td=ev.target.closest("td.cell"); if(!td) return;
+    setCell(+td.getAttribute("data-s"),+td.getAttribute("data-d"),brush);
+  });
+  document.addEventListener("mouseup",function(){painting=false;});
+  tbl.addEventListener("change",function(ev){
+    var sel=ev.target.closest("select.grp"); if(!sel) return;
+    var si=+sel.getAttribute("data-s");
+    groups[si]=sel.value;
+    if(sel.value!=="M"){
+      grid[si]=templateRow(sel.value);
+      for(var di=0;di<DAYS;di++) renderCell(si,di);
+      recalc();
+    }
+    save();
+  });
+  tbl.addEventListener("contextmenu",function(ev){
+    var td=ev.target.closest("td.cell"); if(!td) return;
+    ev.preventDefault();
+    cycleCell(+td.getAttribute("data-s"),+td.getAttribute("data-d"),true);
+  });
+}
+
+function pad2(n){ return (n<10?"0":"")+n; }
+function copyInfoText(iso){
+  var d=new Date(iso);
+  return "עותק להפצה · נשמר ב־"+pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad2(d.getHours())+":"+pad2(d.getMinutes());
+}
+function download(text,type,name){
+  var a=document.createElement("a"), url=URL.createObjectURL(new Blob([text],{type:type}));
+  a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+}
+if(EMBED){
+  document.getElementById("copyInfo").textContent=copyInfoText(EMBED.stamp);
+  document.getElementById("btnReset").textContent="↺ איפוס לגרסה שבקובץ";
+}
+
+document.getElementById("btnReset").addEventListener("click",function(){
+  if(!confirm(EMBED ? "לאפס את הלוח לגרסה שנשמרה בקובץ? שינויים ידניים שלך יימחקו."
+                    : "לאפס את כל הלוח לתכנון המקורי? שינויים ידניים יימחקו.")) return;
+  var st=baseState(); grid=st.grid; groups=st.groups; save(); renderAll();
+});
+document.getElementById("btnSaveCopy").addEventListener("click",function(){
+  var stamp=new Date().toISOString(), d=new Date(stamp);
+  var clone=document.documentElement.cloneNode(true);
+  clone.querySelector("#embeddedState").textContent=JSON.stringify({stamp:stamp, groups:groups, grid:grid});
+  clone.querySelector("#copyInfo").textContent=copyInfoText(stamp);
+  // הטבלה המוצגת נשארת בעותק, כדי שייראה נכון גם במציג שלא מריץ JavaScript
+  clone.querySelectorAll("select.grp").forEach(function(sel){
+    var g=groups[+sel.getAttribute("data-s")];
+    Array.prototype.forEach.call(sel.options,function(o){
+      if(o.value===g) o.setAttribute("selected",""); else o.removeAttribute("selected");
+    });
+  });
+  clone.querySelectorAll(".brush").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-brush")==="cycle");
+  });
+  download("<!DOCTYPE html>\n"+clone.outerHTML, "text/html;charset=utf-8",
+           "רשימת נוכחות חפק פלסר - עותק "+d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())+" "+pad2(d.getHours())+pad2(d.getMinutes())+".html");
+});
+document.getElementById("btnPrint").addEventListener("click",function(){window.print();});
+document.getElementById("btnCsv").addEventListener("click",function(){
+  var rows=[["שם","מסגרת"].concat(Array.apply(null,{length:DAYS}).map(function(_,i){return fmtDate(i);})).concat(["ימי צבא מתוך 42"])];
+  var dayIdx=Array.apply(null,{length:DAYS}).map(function(_,i){return i;});
+  rows.push(["תאריך עברי",""].concat(dayIdx.map(function(i){return hebStr(i);})).concat([""]));
+  rows.push(["מועד / פרשה",""].concat(dayIdx.map(function(i){return EVENT[i];})).concat([""]));
+  soldiers.forEach(function(s,si){
+    var army=0;
+    for(var di=WIN_FROM;di<=WIN_TO;di++) if(grid[si][di]==="V"||grid[si][di]==="A") army++;
+    rows.push([s.name,GROUPS[groups[si]]].concat(grid[si].map(function(st){return LABEL[st];})).concat([army]));
+  });
+  var csv="\uFEFF"+rows.map(function(r){return r.join(",");}).join("\r\n");
+  download(csv,"text/csv;charset=utf-8","נוכחות חפק פלסר - לבנון חורף 26.csv");
+});
+
+function renderAll(){
+  buildTable();
+  for(var si=0;si<soldiers.length;si++)
+    for(var di=0;di<DAYS;di++) renderCell(si,di);
+  recalc();
+  attachEvents();
+}
+renderAll();
+})();
+</script>
+
+
+</body></html>
